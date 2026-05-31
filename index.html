@@ -36,6 +36,23 @@
       color: #f5c542;
     }
 
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
     nav a {
       color: #fff;
       text-decoration: none;
@@ -439,8 +456,35 @@
         grid-template-columns: 1fr;
       }
 
+      .menu-toggle {
+        display: inline-flex;
+      }
+
       nav {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #081827;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 8%;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        margin: 0;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      nav a:last-child {
+        border-bottom: none;
       }
 
       .hero h1 {
@@ -459,6 +503,7 @@
 
 <header>
   <div class="logo">FundedEdge Markets</div>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
   <nav>
     <a href="#home">Home</a>
     <a href="#packages">Prop Firms</a>
@@ -919,6 +964,14 @@
       receiptSection.scrollIntoView({ behavior: "smooth" });
     }
     showNotification("Please submit your receipt and Bitcoin transaction hash in the Receipt section.", "Receipt Pending", "success");
+  }
+
+  function toggleMenu() {
+    const nav = document.querySelector("nav");
+    const button = document.querySelector(".menu-toggle");
+    if (!nav || !button) return;
+    const isOpen = nav.classList.toggle("show");
+    button.setAttribute("aria-expanded", isOpen ? "true" : "false");
   }
 
   function submitReceipt() {
