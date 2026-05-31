@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FundedEdge Markets | Prop Firms & Stock Resources</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #07111f;
+      color: #fff;
+    }
+
+    header {
+      background: #081827;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f5c542;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #f5c542;
+    }
+
+    .hero {
+      padding: 100px 8%;
+      background: linear-gradient(135deg, #07111f, #0d2a47);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero span {
+      color: #f5c542;
+    }
+
+    .hero p {
+      color: #c9d4e5;
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      background: #f5c542;
+      color: #07111f;
+      padding: 14px 24px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-dark {
+      background: #10243a;
+      color: #fff;
+      border: 1px solid #294762;
+    }
+
+    .hero-box {
+      background: #0d1f33;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero-box h3 {
+      margin-bottom: 20px;
+      color: #f5c542;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #aebbd0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #0d1f33;
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #f5c542;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card p {
+      color: #aebbd0;
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f5c542;
+      margin-bottom: 18px;
+    }
+
+    .card button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-btn {
+      background: #f5c542;
+      color: #07111f;
+    }
+
+    .wish-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #294762 !important;
+    }
+
+    .features {
+      background: #081827;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature {
+      background: #0d1f33;
+      padding: 25px;
+      border-radius: 16px;
+    }
+
+    .feature h3 {
+      color: #f5c542;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #aebbd0;
+      line-height: 1.6;
+    }
+
+    .cart-panel {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: 400px;
+      height: 100vh;
+      background: #0d1f33;
+      z-index: 2000;
+      padding: 25px;
+      transition: 0.4s;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+      overflow-y: auto;
+    }
+    .cart-panel.active {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .close {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      background: #081827;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item h4 {
+      margin-bottom: 8px;
+    }
+
+    .cart-item p {
+      color: #f5c542;
+    }
+
+    .checkout {
+      margin-top: 25px;
+      background: #081827;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .checkout h3 {
+      margin-bottom: 15px;
+      color: #f5c542;
+    }
+
+    .btc-box {
+      background: #07111f;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      word-break: break-all;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btc-box button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #f5c542;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .form-section {
+      background: #081827;
+      padding: 40px 8%;
+    }
+
+    .receipt-form {
+      background: #0d1f33;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #f5c542;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group button {
+      width: 100%;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #07111f;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: #f5c542;
+      color: #07111f;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-note {
+      color: #aebbd0;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 3000;
+      pointer-events: none;
+    }
+
+    .toast {
+      min-width: 300px;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(245, 197, 66, 0.15);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateX(20px);
+      animation: toastIn 0.35s ease forwards;
+      pointer-events: auto;
+    }
+
+    .toast.success {
+      border-color: rgba(86, 203, 133, 0.35);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(13, 64, 37, 0.6));
+    }
+
+    .toast.error {
+      border-color: rgba(244, 63, 94, 0.35);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(90, 18, 31, 0.6));
+    }
+
+    .toast strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+
+    .toast p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #d8e3ef;
+    }
+
+    @keyframes toastIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .footer {
+      background: #050c16;
+      padding: 40px 8%;
+      text-align: center;
+      color: #aebbd0;
+    }
+
+    .disclaimer {
+      background: #111827;
+      color: #c9d4e5;
+      padding: 25px;
+      border-radius: 15px;
+      line-height: 1.7;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .cart-panel {
+        width: 100%;
+        right: -100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FundedEdge Markets</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#packages">Prop Firms</a>
+    <a href="#stocks">Stocks</a>
+    <a href="#wishlist" onclick="showWishlist()">Wishlist</a>
+    <a href="#receipt">Receipt</a>
+    <a href="#" onclick="openCart()">Cart 🛒 <span id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Professional Access To <span>Prop Firms</span> & Market Resources</h1>
+    <p>
+      Buy verified prop firm challenge packages, access stock market resources,
+      and manage your trading tools from one serious fintech marketplace.
+    </p>
+    <a href="#packages" class="btn">View Packages</a>
+  </div>
+
+  <div class="hero-box">
+    <h3>Market Platform Overview</h3>
+    <div class="stat">
+      <span>Prop Firm Packages</span>
+      <strong>11+</strong>
+    </div>
+    <div class="stat">
+      <span>Payment Method</span>
+      <strong>Bitcoin</strong>
+    </div>
+    <div class="stat">
+      <span>Wishlist</span>
+      <strong>Enabled</strong>
+    </div>
+    <div class="stat">
+      <span>Cart System</span>
+      <strong>Active</strong>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="section-title">
+    <h2>Prop Firm Packages</h2>
+    <p>Select a funding challenge package suitable for your trading level.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>$10,000 Challenge</h3>
+      <p>Entry-level funded challenge package for beginner traders.</p>
+      <div class="price">$89</div>
+      <button class="cart-btn" onclick="addToCart('10,000 Prop Firm Challenge', 89)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('10,000 Prop Firm Challenge', 89)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>$25,000 Challenge</h3>
+      <p>Designed for traders ready for higher buying power and evaluation.</p>
+      <div class="price">$599</div>
+      <button class="cart-btn" onclick="addToCart('25,000 Prop Firm Challenge', 599)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('25,000 Prop Firm Challenge', 599)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>$50,000 Challenge</h3>
+    <p>A serious funding option for skilled and consistent traders.</p>
+      <div class="price">$799</div>
+      <button class="cart-btn" onclick="addToCart('50,000 Prop Firm Challenge', 799)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('50,000 Prop Firm Challenge', 799)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>$100,000 Challenge</h3>
+      <p>Professional funding access for advanced market participants.</p>
+      <div class="price">$1000</div>
+      <button class="cart-btn" onclick="addToCart('100,000 Prop Firm Challenge', 1000)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('100,000 Prop Firm Challenge', 1000)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>$200,000 Evaluation</h3>
+      <p>Elite funding evaluation package for serious traders targeting larger accounts.</p>
+      <div class="price">$1500</div>
+      <button class="cart-btn" onclick="addToCart('200,000 Evaluation', 1500)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('200,000 Evaluation', 1500)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Rapid Challenge Boost</h3>
+      <p>Accelerated prop firm onboarding with a shorter evaluation period.</p>
+      <div class="price">$2299</div>
+      <button class="cart-btn" onclick="addToCart('Rapid Challenge Boost', 2299)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Rapid Challenge Boost', 2299)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Growth Trader Accelerator</h3>
+      <p>Focused evaluation with a growth-based risk plan for swing traders.</p>
+      <div class="price">$349</div>
+      <button class="cart-btn" onclick="addToCart('Growth Trader Accelerator', 349)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Growth Trader Accelerator', 349)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Consistency Challenge Pack</h3>
+      <p>Higher probability funding path for traders with consistent performance.</p>
+      <div class="price">$419</div>
+      <button class="cart-btn" onclick="addToCart('Consistency Challenge Pack', 419)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Consistency Challenge Pack', 419)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Weekend Evaluation Bundle</h3>
+      <p>Fast evaluation designed for traders who prefer weekend trading windows.</p>
+      <div class="price">$279</div>
+      <button class="cart-btn" onclick="addToCart('Weekend Evaluation Bundle', 279)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Weekend Evaluation Bundle', 279)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Master Funding Pass</h3>
+      <p>Flexible multi-attempt pass with extended support for funded account goals.</p>
+      <div class="price">$549</div>
+      <button class="cart-btn" onclick="addToCart('Master Funding Pass', 549)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Master Funding Pass', 549)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Prop Firm VIP Launch</h3>
+      <p>VIP onboarding with expert review and premium challenge placement.</p>
+      <div class="price">$699</div>
+      <button class="cart-btn" onclick="addToCart('Prop Firm VIP Launch', 699)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Prop Firm VIP Launch', 699)">Add to Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="stocks">
+  <div class="section-title">
+    <h2>Stock Market Resources</h2>
+    <p>Professional tools and educational resources for market research.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Stock Watchlist Access</h3>
+      <p>Curated stock watchlists for market observation and research.</p>
+      <div class="price">$150</div>
+      <button class="cart-btn" onclick="addToCart('Stock Watchlist Access', 150)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Stock Watchlist Access', 150)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Market Research Pack</h3>
+      <p>Educational research notes for stock market learners.</p>
+      <div class="price">$299</div>
+      <button class="cart-btn" onclick="addToCart('Market Research Pack', 299)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Market Research Pack', 299)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Trading Journal Template</h3>
+      <p>Track setups, entries, exits, emotions, and performance.</p>
+      <div class="price">$89</div>
+      <button class="cart-btn" onclick="addToCart('Trading Journal Template', 89)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Trading Journal Template', 89)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Premium Education Bundle</h3>
+      <p>Structured stock and prop firm trading learning resources.</p>
+      <div class="price">$599</div>
+      <button class="cart-btn" onclick="addToCart('Premium Education Bundle', 599)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Premium Education Bundle', 599)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Sector Strategy Collection</h3>
+      <p>Detailed sector-based research and trade setup ideas for stocks.</p>
+      <div class="price">$1599</div>
+      <button class="cart-btn" onclick="addToCart('Sector Strategy Collection', 1599)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Sector Strategy Collection', 1599)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Options & Earnings Guide</h3>
+      <p>Actionable options trading checklist and earnings season planning.</p>
+      <div class="price">$89</div>
+      <button class="cart-btn" onclick="addToCart('Options & Earnings Guide', 89)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Options & Earnings Guide', 89)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Earnings Calendar Toolkit</h3>
+      <p>Organized event tracker and profit planning for earnings trades.</p>
+      <div class="price">$69</div>
+      <button class="cart-btn" onclick="addToCart('Earnings Calendar Toolkit', 69)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Earnings Calendar Toolkit', 69)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Technical Pattern Scan</h3>
+      <p>Prebuilt scan setups for chart patterns, breakouts, and support zones.</p>
+      <div class="price">$79</div>
+      <button class="cart-btn" onclick="addToCart('Technical Pattern Scan', 79)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Technical Pattern Scan', 79)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>Dividend Growth Blueprint</h3>
+      <p>Long-term stock selection framework for stable dividend investors.</p>
+      <div class="price">$59</div>
+      <button class="cart-btn" onclick="addToCart('Dividend Growth Blueprint', 59)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('Dividend Growth Blueprint', 59)">Add to Wishlist</button>
+    </div>
+
+    <div class="card">
+      <h3>High-Conviction Scanner</h3>
+      <p>Weekly stock ideas based on momentum, volume, and quality setups.</p>
+      <div class="price">$99</div>
+      <button class="cart-btn" onclick="addToCart('High-Conviction Scanner', 99)">Add to Cart</button>
+      <button class="wish-btn" onclick="addToWishlist('High-Conviction Scanner', 99)">Add to Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Why Choose FundedEdge?</h2>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Professional Marketplace</h3>
+      <p>Clean, serious, fintech-inspired platform for trading products and resources.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Bitcoin Payment</h3>
+      <p>Customers can checkout using Bitcoin and submit transaction proof.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Wishlist & Cart</h3>
+      <p>Users can save products for later or add them directly to cart.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong>
+    Trading stocks, forex, futures, crypto, and funded accounts involves risk.
+    This website does not guarantee profits, account approval, or financial success.
+    Stock-related products listed here are educational resources, research tools,
+    and market information services only.
+  </div>
+</section>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close" onclick="closeCart()">X</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="checkout">
+    <h3>Checkout</h3>
+    <p>Total: <strong id="cartTotal">$0</strong></p>
+
+    <div class="btc-box">
+      <strong>Bitcoin Payment Address:</strong>
+      <p id="btcAddress">bc1p3wauylcgd9xj4hw9h0k98rdhmrc6spxkp0wq08daatr8ymtlhvcqlh5g9a</p>
+      <button onclick="copyBTC()">Copy BTC Address</button>
+    </div>
+
+    <br>
+  <button class="btn" onclick="confirmPayment()">Send Receipt</button>
+  </div>
+</div>
+
+<section class="form-section" id="receipt">
+  <div class="section-title">
+    <h2>Submit Payment Receipt</h2>
+    <p>Send your Bitcoin transaction hash and contact email for payment verification.</p>
+  </div>
+
+  <div class="receipt-form">
+    <div class="form-group">
+      <label for="receiptEmail">Email Address</label>
+      <input id="receiptEmail" type="email" placeholder="you@example.com" />
+    </div>
+
+    <div class="form-group">
+      <label for="txHash">Bitcoin Transaction Hash</label>
+      <input id="txHash" type="text" placeholder="Enter your transaction hash" />
+    </div>
+
+    <div class="form-group">
+      <label for="paymentNotes">Payment Notes / Receipt Details</label>
+      <textarea id="paymentNotes" placeholder="Optional: attach screenshot link, BTC amount, or extra details"></textarea>
+    </div>
+
+    <div class="form-group">
+      <button class="submit-btn" onclick="submitReceipt()">Submit Receipt</button>
+      <div class="submit-note">We will review your receipt and transaction hash and follow up by email.</div>
+    </div>
+  </div>
+</section>
+
+<section id="wishlist">
+  <div class="section-title">
+    <h2>Your Wishlist</h2>
+    <p>Saved products will appear here.</p>
+  </div>
+
+  <div class="grid" id="wishlistItems"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 FundedEdge Markets. All rights reserved.</p>
+  <p>Professional prop firm marketplace and stock market resource platform.</p>
+</footer>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+  function saveData() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateCartCount();
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    saveData();
+    showNotification(`${name} added to cart.`, "Added to Cart", "success");
+    renderCart();
+  }
+
+  function addToWishlist(name, price) {
+    wishlist.push({ name, price });
+    saveData();
+    showNotification(`${name} added to wishlist.`, "Wishlist Updated", "success");
+    renderWishlist();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    saveData();
+    renderCart();
+  }
+
+  function removeFromWishlist(index) {
+    wishlist.splice(index, 1);
+    saveData();
+    renderWishlist();
+  }
+
+  function updateCartCount() {
+    document.getElementById("cartCount").innerText = cart.length;
+  }
+
+  function openCart() {
+    document.getElementById("cartPanel").classList.add("active");
+    renderCart();
+  }
+
+  function closeCart() {
+    document.getElementById("cartPanel").classList.remove("active");
+  }
+
+  function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item, index) => {
+      total += item.price;
+
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <h4>${item.name}</h4>
+          <p>$${item.price}</p>
+          <button class="close" onclick="removeFromCart(${index})">Remove</button>
+        </div>
+      `;
+    });
+
+    cartTotal.innerText = "$" + total;
+  }
+
+  function renderWishlist() {
+    const wishlistItems = document.getElementById("wishlistItems");
+    wishlistItems.innerHTML = "";
+
+    if (wishlist.length === 0) {
+      wishlistItems.innerHTML = "<p>No wishlist items yet.</p>";
+      return;
+    }
+
+    wishlist.forEach((item, index) => {
+      wishlistItems.innerHTML += `
+        <div class="card">
+          <h3>${item.name}</h3>
+          <p>Saved for later purchase.</p>
+          <div class="price">$${item.price}</div>
+          <button class="cart-btn" onclick="addToCart('${item.name}', ${item.price})">Add to Cart</button>
+          <button class="wish-btn" onclick="removeFromWishlist(${index})">Remove</button>
+        </div>
+      `;
+    });
+  }
+
+  function showWishlist() {
+    renderWishlist();
+  }
+
+  function showNotification(message, title = "Notice", type = "success") {
+    const container = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<strong>${title}</strong><p>${message}</p>`;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateX(20px)";
+      setTimeout(() => toast.remove(), 300);
+    }, 3800);
+  }
+
+  function copyBTC() {
+    const address = document.getElementById("btcAddress").innerText;
+    navigator.clipboard.writeText(address).then(() => {
+      showNotification("Bitcoin address copied to clipboard.", "Copied", "success");
+    }).catch(() => {
+      showNotification("Unable to copy the address. Please copy manually.", "Copy failed", "error");
+    });
+  }
+
+  function confirmPayment() {
+    const receiptSection = document.getElementById("receipt");
+    if (receiptSection) {
+      receiptSection.scrollIntoView({ behavior: "smooth" });
+    }
+    showNotification("Please submit your receipt and Bitcoin transaction hash in the Receipt section.", "Receipt Pending", "success");
+  }
+
+  function submitReceipt() {
+    const email = document.getElementById("receiptEmail").value.trim();
+    const txHash = document.getElementById("txHash").value.trim();
+    const notes = document.getElementById("paymentNotes").value.trim();
+
+    if (!email || !txHash) {
+      showNotification("Enter your email address and transaction hash before submitting.", "Missing Info", "error");
+      return;
+    }
+
+    showNotification("Receipt submitted successfully. We'll follow up by email shortly.", "Success", "success");
+    document.getElementById("receiptEmail").value = "";
+    document.getElementById("txHash").value = "";
+    document.getElementById("paymentNotes").value = "";
+  }
+
+  updateCartCount();
+  renderWishlist();
+</script>
+
+</body>
+</html>
